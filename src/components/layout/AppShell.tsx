@@ -32,7 +32,7 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <ShellContext.Provider value={{ quickAction, setQuickAction, mobileNavOpen, setMobileNavOpen }}>
-      <div className="min-h-screen overflow-x-hidden bg-surface-muted dark:bg-slate-900">
+      <div className="min-h-screen overflow-x-hidden bg-surface-muted dark:bg-theme-bg">
         <Sidebar />
         {mobileNavOpen ? (
           <button

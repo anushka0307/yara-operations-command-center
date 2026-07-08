@@ -89,7 +89,7 @@ export function InitiativeOverviewTab({ initiativeId }: { initiativeId: string }
   ].slice(0, 5);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-5 lg:grid-cols-2">
       <Card>
         <CardHeader title="Summary" />
         <dl className="grid grid-cols-2 gap-3 text-sm">

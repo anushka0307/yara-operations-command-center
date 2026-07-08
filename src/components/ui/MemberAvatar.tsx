@@ -8,9 +8,9 @@ interface MemberAvatarProps {
 }
 
 const sizeClasses = {
-  sm: 'h-8 w-8 text-xs',
-  md: 'h-9 w-9 text-sm',
-  lg: 'h-12 w-12 text-base',
+  sm: 'h-7 w-7 text-[11px]',
+  md: 'h-8 w-8 text-caption',
+  lg: 'h-10 w-10 text-secondary',
 };
 
 export function MemberAvatar({ name, size = 'md', className }: MemberAvatarProps) {

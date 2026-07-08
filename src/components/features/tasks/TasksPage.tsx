@@ -80,14 +80,14 @@ export function TasksPage() {
     <PageContainer>
       <SectionHeader title="Tasks" description="Execution tracking across all initiatives." />
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <div className="flex rounded-md border border-surface-border dark:border-slate-700">
           {(['kanban', 'list', 'calendar', 'timeline'] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setTaskViewMode(mode)}
-              className={`px-3 py-1.5 text-sm capitalize ${viewMode === mode ? 'bg-primary text-white' : 'text-slate-600 dark:text-slate-400'}`}
+              className={`px-2.5 py-1.5 text-secondary capitalize ${viewMode === mode ? 'bg-primary text-white' : 'text-slate-600 dark:text-slate-400'}`}
             >
               {mode}
             </button>
@@ -98,12 +98,12 @@ export function TasksPage() {
           placeholder="Search tasks…"
           value={filters.searchQuery}
           onChange={(e) => setFilter('tasks', { searchQuery: e.target.value })}
-          className="rounded-md border px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
+          className="form-input mt-0 w-44"
         />
         <select
           value={filters.initiativeId ?? ''}
           onChange={(e) => setFilter('tasks', { initiativeId: e.target.value || undefined })}
-          className="rounded-md border px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
+          className="form-select mt-0 w-auto min-w-[10rem]"
         >
           <option value="">All initiatives</option>
           {initiatives.map((i) => (
@@ -113,7 +113,7 @@ export function TasksPage() {
         <select
           value={filters.ownerId ?? ''}
           onChange={(e) => setFilter('tasks', { ownerId: e.target.value || undefined })}
-          className="rounded-md border px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
+          className="form-select mt-0 w-auto min-w-[9rem]"
         >
           <option value="">All members</option>
           {members.map((m) => (
@@ -146,11 +146,11 @@ export function TasksPage() {
           {STATUSES.map((status) => (
             <div
               key={status}
-              className="w-[220px] shrink-0 rounded-lg bg-slate-50 p-3 dark:bg-slate-900/50"
+              className="w-[220px] shrink-0 rounded-lg border border-white bg-slate-50 p-3 dark:border-gray-400 dark:bg-theme-surface"
               onDragOver={(e) => e.preventDefault()}
               onDrop={() => handleDrop(status)}
             >
-              <h3 className="mb-3 text-xs font-semibold uppercase text-slate-500">{STATUS_LABELS[status]}</h3>
+              <h3 className="mb-3 text-sm font-semibold uppercase text-slate-500 dark:text-theme-text-secondary">{STATUS_LABELS[status]}</h3>
               <div className="space-y-2">
                 {tasksByStatus[status].map((t) => (
                   <TaskCard
@@ -257,7 +257,7 @@ const TaskCard = memo(function TaskCard({
     <div
       draggable={draggable}
       onDragStart={onDragStart}
-      className="cursor-grab rounded-md border border-surface-border bg-surface p-3 shadow-sm active:cursor-grabbing dark:border-slate-700 dark:bg-slate-900"
+      className="cursor-grab rounded-md border border-white bg-surface p-3 shadow-sm active:cursor-grabbing dark:border-gray-300 dark:bg-theme-elevated"
     >
       <Link href={ROUTES.tasks.detail(task.id)} className="text-sm font-medium text-slate-900 hover:text-primary dark:text-slate-100">
         {task.title}
@@ -327,7 +327,7 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
         {isTaskOverdue(task) ? <StatusBadge label="overdue" variant="danger" /> : null}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <DetailSection title="Overview">
           <DetailGrid>
             <DetailField label="Status">{STATUS_LABELS[task.status]}</DetailField>

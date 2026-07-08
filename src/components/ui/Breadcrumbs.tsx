@@ -13,7 +13,7 @@ interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className={cn('flex min-w-0 items-center gap-1.5 overflow-hidden text-meta', className)}>
+    <nav aria-label="Breadcrumb" className={cn('flex min-w-0 items-center gap-1.5 overflow-hidden text-[12px] leading-tight opacity-75', className)}>
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
         return (
@@ -35,7 +35,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                 className={cn(
                   'truncate',
                   isLast
-                    ? 'font-medium text-slate-800 dark:text-slate-100'
+                    ? 'font-medium text-slate-700 dark:text-slate-200'
                     : 'text-slate-500 dark:text-slate-400',
                 )}
                 aria-current={isLast ? 'page' : undefined}

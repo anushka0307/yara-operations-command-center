@@ -33,7 +33,7 @@ export function EscalationsListPage() {
     <PageContainer>
       <SectionHeader title="Escalations" description="Leadership-visible issues requiring resolution plans and owners." />
 
-      <div className="mb-6 grid gap-4 md:grid-cols-3">
+      <div className="mb-4 grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader title="Severity distribution" />
           <HorizontalBars items={SEVERITY_ORDER.map((s) => ({
@@ -150,7 +150,7 @@ export function EscalationDetailPage({ escalationId }: { escalationId: string })
         <StatusBadge label={escalation.status} variant={isOpen ? 'warning' : 'success'} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <DetailSection title="Overview">
           <DetailGrid>
             <DetailField label="Type">{escalation.type.replace(/_/g, ' ')}</DetailField>

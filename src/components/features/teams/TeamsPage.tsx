@@ -85,14 +85,14 @@ export function TeamDetailPage({ teamId }: { teamId: string }) {
   return (
     <PageContainer>
       <SectionHeader title={team.name} description={`${team.skills.join(' · ')}`} />
-      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Card padding="sm"><p className="text-xs text-slate-500">Utilization</p><p className="text-2xl font-semibold">{util}%</p></Card>
         <Card padding="sm"><p className="text-xs text-slate-500">Weekly capacity</p><p className="text-2xl font-semibold">{team.weeklyCapacityHours}h</p></Card>
         <Card padding="sm"><p className="text-xs text-slate-500">Assigned</p><p className="text-2xl font-semibold">{assignedTotal}h</p></Card>
         <Card padding="sm"><p className="text-xs text-slate-500">Available</p><p className="text-2xl font-semibold">{availableTotal}h</p></Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader title="Members & allocation" />
           <TableScroll minWidth="560px">

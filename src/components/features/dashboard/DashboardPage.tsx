@@ -59,11 +59,11 @@ export function DashboardPage() {
       />
 
       {/* Critical KPIs — attention first */}
-      <section aria-label="Critical metrics" className="mb-8">
-        <h3 className="text-meta mb-4 font-semibold uppercase tracking-wider text-slate-500">
+      <section aria-label="Critical metrics" className="mb-6">
+        <h3 className="text-meta mb-3 font-semibold uppercase tracking-wider text-slate-500">
           Requires attention
         </h3>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-y-3 gap-x-4 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard
             label="Overdue tasks"
             value={kpis.overdueTasks}
@@ -111,11 +111,12 @@ export function DashboardPage() {
       </section>
 
       {/* Action center — items requiring attention */}
-      <section aria-label="Action center" className="mb-8">
+      <section aria-label="Action center" className="mb-6">
         <Card emphasis padding="md">
           <CardHeader
             title="Action center"
             description="Escalations and blockers that need immediate ownership"
+            titleClassName="font-bold"
             action={
               actionItems.length > 0 ? (
                 <Link href={ROUTES.escalations.list} className="link-subtle">
@@ -135,7 +136,7 @@ export function DashboardPage() {
               {actionItems.map((item) => (
                 <li
                   key={item.id}
-                  className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <EntityLink
@@ -144,7 +145,7 @@ export function DashboardPage() {
                       label={item.title}
                       className="text-sm"
                     />
-                    <p className="text-meta mt-1.5">
+                    <p className="text-meta mt-1">
                       {item.type === 'escalation' ? 'Escalation' : 'Blocker'} ·{' '}
                       <MemberLink memberId={item.ownerId} className="text-xs" />
                     </p>
@@ -161,11 +162,11 @@ export function DashboardPage() {
       </section>
 
       {/* Operational KPIs */}
-      <section aria-label="Operational metrics" className="mb-8">
-        <h3 className="text-meta mb-4 font-semibold uppercase tracking-wider text-slate-500">
+      <section aria-label="Operational metrics" className="mb-6">
+        <h3 className="text-meta mb-3 font-semibold uppercase tracking-wider text-slate-500">
           Operational overview
         </h3>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <MetricCard
             label="Active initiatives"
             value={kpis.activeInitiatives}
@@ -190,7 +191,7 @@ export function DashboardPage() {
       </section>
 
       {/* Initiative health — operational insight */}
-      <section aria-label="Initiative health" className="mb-8">
+      <section aria-label="Initiative health" className="mb-6">
         <Card padding="md">
           <CardHeader
             title="Initiative health matrix"
@@ -246,7 +247,7 @@ export function DashboardPage() {
       </section>
 
       {/* Charts — operational insights */}
-      <section aria-label="Operational insights" className="mb-8 grid gap-6 lg:grid-cols-2">
+      <section aria-label="Operational insights" className="mb-6 grid gap-5 lg:grid-cols-2">
         <Card padding="md">
           <CardHeader
             title="Team workload heatmap"
@@ -284,7 +285,7 @@ export function DashboardPage() {
       </section>
 
       {/* Reference information */}
-      <section aria-label="Reference information" className="grid gap-6 lg:grid-cols-3">
+      <section aria-label="Reference information" className="grid gap-5 lg:grid-cols-3">
         <Card padding="md" flat>
           <CardHeader
             title="Open blockers"
@@ -297,7 +298,7 @@ export function DashboardPage() {
           {openBlockers.length === 0 ? (
             <p className="text-supporting">No open blockers.</p>
           ) : (
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {openBlockers.slice(0, 5).map((b) => (
                 <li key={b.id} className="flex items-start justify-between gap-3 text-sm">
                   <EntityLink type="blocker" id={b.id} label={b.title} className="text-sm" />
@@ -332,13 +333,13 @@ export function DashboardPage() {
               className="border-0 bg-transparent py-6 shadow-none"
             />
           ) : (
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               {milestones.slice(0, 5).map((m) => (
                 <li key={m.id}>
                   <MilestoneButton milestoneId={m.id} className="text-sm font-medium text-slate-900 dark:text-slate-100">
                     {m.title}
                   </MilestoneButton>
-                  <p className="text-meta mt-1">
+                  <p className="text-meta mt-0.5">
                     <InitiativeLink initiativeId={m.initiativeId} className="text-xs" /> · Due{' '}
                     {formatDate(m.dueDate)}
                   </p>

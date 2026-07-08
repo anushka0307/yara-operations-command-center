@@ -57,9 +57,9 @@ export function BlockersListPage() {
         placeholder="Search blockers…"
         value={filters.searchQuery}
         onChange={(e) => setFilter('blockers', { searchQuery: e.target.value })}
-        className="mb-6 rounded-md border px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+        className="mb-4 rounded-md border px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
       />
-      <div className="mb-6 grid gap-4 md:grid-cols-2">
+      <div className="mb-4 grid gap-3 md:grid-cols-2">
         <Card>
           <CardHeader title="By severity" />
           <HorizontalBars items={[
@@ -189,7 +189,7 @@ export function BlockerDetailPage({ blockerId }: { blockerId: string }) {
         <StatusBadge label={`${daysOpen(blocker.createdAt, blocker.resolvedAt)} days open`} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <DetailSection title="Overview">
           <DetailGrid>
             <DetailField label="Severity">{blocker.severity}</DetailField>

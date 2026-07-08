@@ -13,7 +13,7 @@ export function InitiativeTabNav({ initiativeId }: InitiativeTabNavProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="mb-6 flex flex-wrap gap-1 border-b border-surface-border dark:border-slate-700">
+    <nav className="mb-4 flex flex-wrap gap-1 border-b border-surface-border dark:border-slate-700">
       {INITIATIVE_TABS.map((tab) => {
         const href = tab.path(initiativeId);
         const active = pathname === href || (tab.segment === 'overview' && pathname === `/initiatives/${initiativeId}`);

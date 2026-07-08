@@ -66,12 +66,12 @@ export function Modal({
         aria-modal="true"
         aria-labelledby="modal-title"
         className={cn(
-          'relative z-10 flex max-h-[min(90vh,720px)] w-full flex-col animate-slide-up rounded-2xl border border-surface-border bg-surface shadow-elevated dark:border-slate-700 dark:bg-slate-900',
+          'relative z-10 flex max-h-[min(90vh,720px)] w-full flex-col animate-slide-up rounded-2xl border border-surface-border bg-surface shadow-elevated dark:border-theme-border dark:bg-theme-surface',
           sizeClasses[size],
           className,
         )}
       >
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-surface-border px-5 py-5 sm:px-6 dark:border-slate-700">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-surface-border px-5 py-5 sm:px-6 dark:border-theme-border">
           <div className="min-w-0 pr-2">
             <h2 id="modal-title" className="text-section-title truncate">
               {title}
@@ -89,7 +89,7 @@ export function Modal({
         </div>
         <div className="overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
         {footer ? (
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-surface-border px-5 py-4 sm:px-6 dark:border-slate-700">
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-surface-border px-5 py-4 sm:px-6 dark:border-theme-border">
             {footer}
           </div>
         ) : null}

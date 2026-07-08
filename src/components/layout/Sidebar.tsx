@@ -51,7 +51,7 @@ const NAV_LINKS = [
 function NavBadge({ count }: { count: number }) {
   if (count <= 0) return null;
   return (
-    <span className="ml-auto inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-semibold text-health-red dark:bg-red-950 dark:text-red-400">
+    <span className="ml-auto inline-flex min-w-[1.125rem] items-center justify-center rounded-full bg-red-100 px-1 py-px text-[11px] font-semibold leading-none text-health-red dark:bg-red-950 dark:text-red-400">
       {count > 99 ? '99+' : count}
     </span>
   );
@@ -78,24 +78,24 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-surface-border bg-surface transition-[transform,width] duration-200 dark:border-slate-700 dark:bg-slate-950',
+        'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-surface-border bg-surface transition-[transform,width] duration-200 dark:border-theme-border dark:bg-theme-bg',
         'w-64 lg:translate-x-0',
         mobileNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         showCollapsed ? 'lg:w-[72px]' : 'lg:w-64',
       )}
     >
-      <div className={cn('flex h-16 items-center border-b border-surface-border px-4 dark:border-slate-700', showCollapsed && 'lg:justify-center lg:px-2')}>
+      <div className={cn('flex h-14 items-center border-b border-surface-border px-3.5 dark:border-slate-700', showCollapsed && 'lg:justify-center lg:px-2')}>
         <div className={cn('min-w-0', showCollapsed && 'lg:hidden')}>
-          <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">Yara</p>
-          <p className="truncate text-xs text-slate-500 dark:text-slate-400">Operations Command Center</p>
+          <p className="truncate text-body font-semibold text-slate-900 dark:text-white">Yara</p>
+          <p className="truncate text-caption text-slate-500 dark:text-theme-text-secondary">Operations Command Center</p>
         </div>
-        <div className={cn('hidden h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground', showCollapsed && 'lg:flex')}>
+        <div className={cn('hidden h-8 w-8 items-center justify-center rounded-lg bg-primary text-caption font-bold text-primary-foreground', showCollapsed && 'lg:flex')}>
           Y
         </div>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-2 py-4" aria-label="Main navigation">
-        <ul className="space-y-1">
+      <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Main navigation">
+        <ul className="space-y-px">
           {NAV_LINKS.map((item) => {
             const Icon = iconMap[item.icon];
             const active = isNavActive(pathname, item.path);
@@ -108,10 +108,10 @@ export function Sidebar() {
                   title={showCollapsed ? item.label : undefined}
                   onClick={() => setMobileNavOpen(false)}
                   className={cn(
-                    'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                    'relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-body font-medium transition-all duration-200',
                     active
-                      ? 'bg-primary-muted text-primary shadow-sm dark:bg-blue-950 dark:text-blue-300'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+                      ? 'bg-primary-muted text-primary shadow-sm dark:bg-theme-elevated dark:text-white'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-theme-text-secondary dark:hover:bg-theme-elevated dark:hover:text-white',
                     showCollapsed ? 'lg:justify-center lg:px-2' : '',
                   )}
                 >
@@ -130,13 +130,13 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      <div className="border-t border-surface-border p-3 dark:border-slate-700">
+      <div className="border-t border-surface-border p-2 dark:border-slate-700">
         {member ? (
-          <div className={cn('mb-3 flex items-center gap-3 rounded-md px-2 py-2', showCollapsed && 'lg:justify-center lg:px-0')}>
+          <div className={cn('mb-1.5 flex items-center gap-2.5 rounded-md px-1 py-1', showCollapsed && 'lg:justify-center lg:px-0')}>
             <MemberAvatar name={member.name} size="sm" />
             <div className={cn('min-w-0 flex-1', showCollapsed && 'lg:hidden')}>
-              <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{member.name}</p>
-              <p className="truncate text-xs text-slate-500 dark:text-slate-400">{formatMemberRole(member.role)}</p>
+              <p className="truncate text-body font-medium text-slate-900 dark:text-white">{member.name}</p>
+              <p className="truncate text-caption text-slate-500 dark:text-theme-text-secondary">{formatMemberRole(member.role)}</p>
             </div>
           </div>
         ) : null}
@@ -144,7 +144,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => setSidebarCollapsed(!collapsed)}
-          className="hidden w-full items-center justify-center gap-2 rounded-md border border-surface-border px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 lg:flex"
+          className="hidden h-7 w-full items-center justify-center gap-1.5 rounded-md border border-surface-border px-2.5 text-caption font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-theme-border dark:text-theme-text-secondary dark:hover:bg-theme-elevated lg:flex"
           aria-label={showCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {showCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}

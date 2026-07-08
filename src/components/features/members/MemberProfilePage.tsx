@@ -41,7 +41,7 @@ export function MemberProfilePage({ memberId }: { memberId: string }) {
         description={`${member.title} · ${formatMemberRole(member.role)}`}
       />
 
-      <div className="mb-6 flex flex-col gap-4 rounded-lg border border-surface-border bg-surface p-5 shadow-sm sm:flex-row sm:items-center dark:border-slate-700 dark:bg-slate-900">
+      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-surface-border bg-surface p-4 shadow-sm sm:flex-row sm:items-center dark:border-slate-700 dark:bg-slate-900">
         <MemberAvatar name={member.name} size="lg" />
         <div className="min-w-0 flex-1">
           <p className="text-sm text-slate-600 dark:text-slate-400">{member.email}</p>
@@ -70,7 +70,7 @@ export function MemberProfilePage({ memberId }: { memberId: string }) {
         <ProgressBar value={profile.workloadScore} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader title={`Assigned initiatives (${profile.initiatives.length})`} />
           {profile.initiatives.length === 0 ? (

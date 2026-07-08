@@ -12,9 +12,19 @@ const config: Config = {
           muted: '#dbeafe',
         },
         surface: {
-          DEFAULT: '#ffffff',
-          muted: '#f8fafc',
-          border: '#e2e8f0',
+          DEFAULT: 'var(--theme-surface)',
+          muted: 'var(--theme-bg)',
+          border: 'var(--theme-border)',
+          elevated: 'var(--theme-elevated)',
+        },
+        theme: {
+          text: 'var(--theme-text)',
+          'text-secondary': 'var(--theme-text-secondary)',
+          'text-muted': 'var(--theme-text-muted)',
+          bg: 'var(--theme-bg)',
+          surface: 'var(--theme-surface)',
+          elevated: 'var(--theme-elevated)',
+          border: 'var(--theme-border)',
         },
         health: {
           green: '#15803d',
@@ -30,9 +40,10 @@ const config: Config = {
         '2xl': '1rem',
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06)',
-        'card-hover': '0 4px 6px -1px rgb(15 23 42 / 0.06), 0 2px 4px -2px rgb(15 23 42 / 0.06)',
+        card: '0 1px 2px 0 rgb(15 23 42 / 0.05), 0 6px 14px -12px rgb(15 23 42 / 0.28)',
+        'card-hover': '0 4px 8px -4px rgb(15 23 42 / 0.10), 0 10px 20px -18px rgb(15 23 42 / 0.28)',
         elevated: '0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.06)',
+        'dark-card': '0 1px 2px 0 rgb(0 0 0 / 0.18), 0 8px 16px -16px rgb(0 0 0 / 0.70)',
       },
       transitionDuration: {
         DEFAULT: '200ms',
@@ -50,6 +61,11 @@ const config: Config = {
       animation: {
         'fade-in': 'fade-in 200ms ease-out',
         'slide-up': 'slide-up 220ms ease-out',
+      },
+      fontSize: {
+        body: ['15px', { lineHeight: '1.5' }],
+        secondary: ['14px', { lineHeight: '1.5' }],
+        caption: ['13px', { lineHeight: '1.4' }],
       },
     },
   },

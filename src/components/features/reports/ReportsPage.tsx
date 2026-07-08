@@ -115,13 +115,13 @@ export function ReportDetailPage({ reportId }: { reportId: string }) {
   return (
     <PageContainer>
       <SectionHeader title={report.title} description={report.summary} />
-      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card padding="sm"><p className="text-xs text-slate-500">Completion rate</p><p className="text-xl font-semibold">{m.completionRate}%</p></Card>
         <Card padding="sm"><p className="text-xs text-slate-500">Delays</p><p className="text-xl font-semibold">{m.delayCount}</p></Card>
         <Card padding="sm"><p className="text-xs text-slate-500">Open risks</p><p className="text-xl font-semibold">{m.openRisks}</p></Card>
         <Card padding="sm"><p className="text-xs text-slate-500">Open escalations</p><p className="text-xl font-semibold">{m.openEscalations}</p></Card>
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <DetailSection title="Overview">
           <DetailGrid>
             <DetailField label="Type">{TYPE_LABELS[report.type]}</DetailField>
@@ -147,7 +147,7 @@ export function ReportDetailPage({ reportId }: { reportId: string }) {
         </DetailSection>
 
         <DetailSection title="Metrics" className="lg:col-span-2">
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2">
             <div>
               <CardHeader title="Team workload" />
               <HorizontalBars

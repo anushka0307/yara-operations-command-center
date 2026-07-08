@@ -31,7 +31,7 @@ export function PriorityBadge({ priority, className }: PriorityBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium capitalize',
+        'inline-flex items-center gap-1 rounded-md px-1 py-0 text-caption font-medium capitalize',
         styles.badge,
         className,
       )}

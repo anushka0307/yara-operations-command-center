@@ -47,7 +47,7 @@ export function InitiativesListPage() {
         description="Cross-functional programs — status, health, and ownership at a glance."
       />
 
-      <div className="mb-6 flex flex-wrap gap-3">
+      <div className="mb-4 flex flex-wrap gap-2.5">
         <input
           type="search"
           value={filters.searchQuery}
@@ -69,7 +69,7 @@ export function InitiativesListPage() {
         </select>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid gap-3">
         {initiatives.length === 0 ? (
           <EmptyState
             icon={Target}
@@ -101,24 +101,24 @@ export function InitiativesListPage() {
           />
         ) : (
           initiatives.map((init) => (
-          <Card key={init.id}>
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <Card key={init.id} padding="sm">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <EntityLink type="initiative" id={init.id} label={init.name} className="text-base" />
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <EntityLink type="initiative" id={init.id} label={init.name} className="text-body" />
                   <StatusBadge label={init.status} variant={init.status === 'blocked' ? 'danger' : init.status === 'at_risk' ? 'warning' : 'info'} />
                   <HealthBadge category={getInitiativeHealthCategory(init.id)} score={init.healthScore.overall} />
                 </div>
-                <p className="mt-1 line-clamp-1 text-sm text-slate-600 dark:text-slate-400">{init.objective}</p>
-                <div className="mt-2 flex flex-wrap gap-4 text-xs text-slate-500">
-                  <span>Owner: <MemberLink memberId={init.ownerId} className="text-xs" /></span>
+                <p className="text-secondary mt-0.5 line-clamp-1 text-slate-600 dark:text-slate-400">{init.objective}</p>
+                <div className="text-caption mt-1.5 flex flex-wrap gap-3 text-slate-500">
+                  <span>Owner: <MemberLink memberId={init.ownerId} className="text-caption" /></span>
                   <span className="capitalize">Phase: {init.phase.replace('_', ' ')}</span>
                   <span className="capitalize">Category: {init.category}</span>
                   <span>Priority score: {init.priorityScore}</span>
                 </div>
               </div>
-              <div className="w-full lg:w-48">
-                <div className="mb-1 flex items-center justify-between text-xs">
+              <div className="w-full lg:w-44">
+                <div className="mb-0.5 flex items-center justify-between text-caption">
                   <PriorityBadge priority={init.priority} />
                   <span className="tabular-nums">{init.progress}%</span>
                 </div>

@@ -3,52 +3,129 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --theme-bg: #f8fafc;
+    --theme-surface: #ffffff;
+    --theme-elevated: #ffffff;
+    --theme-border: #e2e8f0;
+    --theme-text: #0f172a;
+    --theme-text-secondary: #475569;
+    --theme-text-muted: #64748b;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --theme-bg: #121212;
+    --theme-surface: #1e1e1e;
+    --theme-elevated: #252525;
+    --theme-border: #3f3f3f;
+    --theme-text: #ffffff;
+    --theme-text-secondary: #d1d5db;
+    --theme-text-muted: #9ca3af;
+  }
+
   html {
     @apply antialiased;
+    font-size: 15px;
   }
 
   body {
-    @apply overflow-x-hidden bg-surface-muted text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+    @apply overflow-x-hidden;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
   }
 
   *:focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-surface-muted dark:ring-offset-slate-900;
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+    ring-offset-color: var(--theme-bg);
+  }
+
+  /* Dark mode: improve contrast for legacy slate utility classes */
+  .dark .dark\:text-slate-50,
+  .dark .dark\:text-slate-100 {
+    color: #ffffff !important;
+  }
+
+  .dark .dark\:text-slate-200,
+  .dark .dark\:text-slate-300 {
+    color: #e5e7eb !important;
+  }
+
+  .dark .dark\:text-slate-400,
+  .dark .dark\:text-slate-500,
+  .dark .dark\:text-slate-600 {
+    color: #d1d5db !important;
+  }
+
+  .dark .dark\:text-slate-700 {
+    color: #ffffff !important;
+  }
+
+  .dark .dark\:bg-slate-950,
+  .dark .dark\:bg-slate-950\/95 {
+    background-color: #121212 !important;
+  }
+
+  .dark .dark\:bg-slate-900,
+  .dark .dark\:bg-slate-900\/50 {
+    background-color: #1e1e1e !important;
+  }
+
+  .dark .dark\:bg-slate-800,
+  .dark .dark\:bg-slate-800\/40 {
+    background-color: #252525 !important;
+  }
+
+  .dark .dark\:bg-blue-950,
+  .dark .dark\:bg-blue-950\/40 {
+    background-color: #252525 !important;
+  }
+
+  .dark .dark\:border-slate-700,
+  .dark .dark\:border-slate-700\/80,
+  .dark .dark\:border-slate-800 {
+    border-color: #3f3f3f !important;
+  }
+
+  .dark .dark\:hover\:bg-slate-800:hover,
+  .dark .dark\:hover\:bg-slate-800\/40:hover {
+    background-color: #252525 !important;
   }
 }
 
 @layer components {
-  /* Typography hierarchy */
+  /* Typography — dense dashboard scale; heading hierarchy unchanged relative to each other */
   .text-page-title {
-    @apply text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50;
+    @apply text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-white;
   }
 
   .text-section-title {
-    @apply text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+    @apply text-lg font-semibold tracking-tight text-slate-900 dark:text-white;
   }
 
   .text-card-title {
-    @apply text-sm font-semibold text-slate-900 dark:text-slate-100;
+    @apply text-body font-semibold text-slate-900 dark:text-white;
   }
 
   .text-metric {
-    @apply text-2xl font-semibold tabular-nums tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50;
+    @apply text-2xl font-semibold tabular-nums tracking-tight text-slate-900 sm:text-3xl dark:text-white;
   }
 
   .text-supporting {
-    @apply text-sm leading-relaxed text-slate-600 dark:text-slate-400;
+    @apply text-secondary leading-relaxed text-slate-600 dark:text-theme-text-secondary;
   }
 
   .text-meta {
-    @apply text-xs leading-normal text-slate-500 dark:text-slate-400;
+    @apply text-caption leading-normal text-slate-500 dark:text-theme-text-secondary;
   }
 
   .text-field-label {
-    @apply text-sm font-medium text-slate-700 dark:text-slate-300;
+    @apply text-secondary font-medium text-slate-700 dark:text-theme-text-secondary;
   }
 
   /* Buttons */
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-body font-medium transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-primary {
@@ -56,16 +133,16 @@
   }
 
   .btn-secondary {
-    @apply btn border border-surface-border bg-surface text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800;
+    @apply btn border border-surface-border bg-surface text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 dark:border-theme-border dark:bg-theme-surface dark:text-theme-text-secondary dark:hover:border-theme-border dark:hover:bg-theme-elevated;
   }
 
   .btn-ghost {
-    @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800;
+    @apply btn text-slate-600 hover:bg-slate-100 dark:text-theme-text-secondary dark:hover:bg-theme-elevated;
   }
 
   /* Forms */
   .form-input {
-    @apply mt-1.5 block w-full rounded-lg border border-surface-border bg-surface px-3 py-2.5 text-sm text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-primary focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+    @apply mt-1.5 block w-full rounded-lg border border-surface-border bg-surface px-3 py-2 text-body text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-primary focus:ring-1 focus:ring-primary dark:border-theme-border dark:bg-theme-surface dark:text-white dark:placeholder:text-theme-text-muted;
   }
 
   .form-select {
@@ -76,29 +153,34 @@
     @apply form-input resize-y;
   }
 
+  /* Compact search — header nav only (14px text) */
+  .form-input-nav {
+    @apply mt-0 h-9 w-full rounded-lg border border-surface-border bg-surface py-0 pl-9 pr-3 text-secondary leading-9 shadow-sm transition-colors placeholder:text-secondary focus:border-primary focus:ring-1 focus:ring-primary dark:border-theme-border dark:bg-theme-surface dark:text-white dark:placeholder:text-theme-text-muted;
+  }
+
   /* Tables */
   .table-premium {
-    @apply w-full text-sm;
+    @apply w-full text-body;
   }
 
   .table-premium thead {
-    @apply sticky top-0 z-10 bg-surface dark:bg-slate-900;
+    @apply sticky top-0 z-10 bg-surface dark:bg-theme-surface;
   }
 
   .table-premium thead tr {
-    @apply border-b border-surface-border dark:border-slate-700;
+    @apply border-b border-surface-border dark:border-theme-border;
   }
 
   .table-premium th {
-    @apply px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 first:pl-0 last:pr-0 dark:text-slate-400;
+    @apply px-3 py-2.5 text-left text-caption font-semibold uppercase tracking-wide text-slate-500 first:pl-0 last:pr-0 dark:text-theme-text-secondary;
   }
 
   .table-premium tbody tr {
-    @apply border-b border-surface-border transition-colors hover:bg-slate-50/80 dark:border-slate-800 dark:hover:bg-slate-800/40;
+    @apply border-b border-surface-border transition-colors hover:bg-slate-50/80 dark:border-theme-border dark:hover:bg-theme-elevated;
   }
 
   .table-premium td {
-    @apply px-3 py-3.5 align-middle text-slate-700 first:pl-0 last:pr-0 dark:text-slate-300;
+    @apply px-3 py-2.5 align-middle text-secondary text-slate-700 first:pl-0 last:pr-0 dark:text-white;
   }
 
   /* Links */
@@ -107,15 +189,15 @@
   }
 
   .link-subtle {
-    @apply text-xs font-medium text-primary transition-colors hover:text-blue-700 hover:underline dark:text-blue-400;
+    @apply text-caption font-medium text-primary transition-colors hover:text-blue-700 hover:underline dark:text-blue-400;
   }
 
   /* Section rhythm */
   .section-stack {
-    @apply space-y-8;
+    @apply space-y-6;
   }
 
   .section-stack-sm {
-    @apply space-y-6;
+    @apply space-y-5;
   }
 }

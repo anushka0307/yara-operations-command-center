@@ -45,11 +45,11 @@ export function NotificationPanel({
   }
 
   return (
-    <div className="absolute right-0 top-full z-[55] mt-2 w-[min(100vw-2rem,380px)] animate-slide-up overflow-hidden rounded-xl border border-surface-border bg-surface shadow-elevated dark:border-slate-700 dark:bg-slate-900">
-      <div className="flex items-center justify-between border-b border-surface-border px-4 py-3 dark:border-slate-700">
+    <div className="absolute right-0 top-full z-[55] mt-2 w-[min(100vw-2rem,380px)] animate-slide-up overflow-hidden rounded-xl border border-surface-border bg-surface shadow-elevated dark:border-theme-border dark:bg-theme-surface">
+      <div className="flex items-center justify-between border-b border-surface-border px-4 py-3 dark:border-theme-border">
         <div>
-          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Notifications</p>
-          <p className="text-xs text-slate-500">{unreadCount} unread</p>
+          <p className="text-base font-semibold text-slate-900 dark:text-white">Notifications</p>
+          <p className="text-sm text-slate-500 dark:text-theme-text-secondary">{unreadCount} unread</p>
         </div>
         {unreadCount > 0 ? (
           <button
@@ -75,8 +75,8 @@ export function NotificationPanel({
                     type="button"
                     onClick={() => handleClick(notification)}
                     className={cn(
-                      'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800',
-                      isUnread && 'bg-primary-muted/40 dark:bg-blue-950/30',
+                      'flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-theme-elevated',
+                      isUnread && 'bg-primary-muted/40 dark:bg-theme-elevated',
                     )}
                   >
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">

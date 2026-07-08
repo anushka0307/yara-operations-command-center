@@ -14,9 +14,9 @@ interface CardProps {
 
 const paddingClasses = {
   none: '',
-  sm: 'p-4',
-  md: 'p-5 sm:p-6',
-  lg: 'p-6 sm:p-8',
+  sm: 'p-3.5',
+  md: 'p-4 sm:p-5',
+  lg: 'p-5 sm:p-6',
 };
 
 export function Card({
@@ -30,9 +30,9 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-surface-border bg-surface dark:border-slate-700/80 dark:bg-slate-900',
-        !flat && 'shadow-card',
-        interactive && 'transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card-hover dark:hover:border-slate-600',
+        'rounded-xl border border-surface-border bg-surface dark:border-theme-border dark:bg-[#171717]',
+        !flat && 'shadow-card dark:shadow-dark-card',
+        interactive && 'transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card-hover dark:hover:border-theme-border',
         emphasis && 'ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]',
         paddingClasses[padding],
         className,
@@ -48,14 +48,15 @@ interface CardHeaderProps {
   description?: string;
   action?: React.ReactNode;
   className?: string;
+  titleClassName?: string;
 }
 
-export function CardHeader({ title, description, action, className }: CardHeaderProps) {
+export function CardHeader({ title, description, action, className, titleClassName }: CardHeaderProps) {
   return (
-    <div className={cn('mb-5 flex items-start justify-between gap-4', className)}>
+    <div className={cn('mb-3 flex items-start justify-between gap-3', className)}>
       <div className="min-w-0">
-        <h3 className="text-card-title">{title}</h3>
-        {description ? <p className="text-meta mt-1">{description}</p> : null}
+        <h3 className={cn('text-card-title', titleClassName)}>{title}</h3>
+        {description ? <p className="text-meta mt-0.5">{description}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -71,7 +72,7 @@ export function CardFooter({ children, className }: CardFooterProps) {
   return (
     <div
       className={cn(
-        '-mx-5 -mb-5 mt-6 border-t border-surface-border px-5 py-4 sm:-mx-6 sm:-mb-6 sm:px-6 dark:border-slate-700',
+        '-mx-4 -mb-4 mt-5 border-t border-surface-border px-4 py-3 sm:-mx-5 sm:-mb-5 sm:px-5 dark:border-theme-border',
         className,
       )}
     >
